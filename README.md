@@ -22,6 +22,7 @@
 - [快速开始 / Quick Start](#快速开始--quick-start)
 - [分析代码模块 / Analysis Modules](#分析代码模块--analysis-modules)
 - [使用方法 / Usage](#使用方法--usage)
+- [著录与核验口径 / Cataloging & Verification Notes](#著录与核验口径--cataloging--verification-notes)
 - [引用 / Citation](#引用--citation)
 - [许可证 / License](#许可证--license)
 - [联系方式 / Contact](#联系方式--contact)
@@ -30,18 +31,18 @@
 
 ## 项目概述 / Overview
 
-**中文**：本项目构建了清代乾嘉学派学术传承的文献网络，包含 **40 个文献节点** 与 **41 条关系边**，覆盖从先秦原典（《说文解字》《尔雅》《广韵》）到近现代语文规范化著作（黎锦熙《新著国语文法》《国语辞典》）的学术传承脉络。节点著录严格遵循 GB/T 7714-2025《信息与文献 参考文献著录规则》（武汉大学牵头编制，2026 年 7 月 1 日实施），边表关系设计参考新国标对"图书中的析出文献"的灵活化规定。仓库同时提供完整的 Python 社会网络分析（SNA）管线，可复现所有指标与可视化报告。
+**中文**：本项目构建了清代乾嘉学派学术传承的文献网络，包含 **40 个文献节点** 与 **41 条关系边**，覆盖从先秦两汉原典（《说文解字》《尔雅》《诗经》等）、魏晋至宋字书韵书（《切韵》《广韵》《集韵》等）到近现代语文规范化著作（黎锦熙《新著国语文法》《国语辞典》）的学术传承脉络。节点著录参照 GB/T 7714-2025《信息与文献 参考文献著录规则》（武汉大学牵头编制，2026 年 7 月 1 日实施），边表关系设计参考新国标对"图书中的析出文献"的灵活化规定。仓库同时提供完整的 Python 社会网络分析（SNA）管线，可复现所有指标与可视化报告。
 
-**English**: This project constructs a scholarly transmission network of the Qianjia School of Qing-dynasty philology, containing **40 literature nodes** and **41 relational edges**, spanning from pre-Qin classics (*Shuowen Jiezi*, *Erya*, *Guangyun*) to modern Chinese language standardization works (Li Jinxi's *New Grammar of the National Language*, *Mandarin Dictionary*). Node cataloging strictly follows **GB/T 7714-2025** *Information and Documentation — Bibliographic References* (led by Wuhan University, effective July 1, 2026). The repository also ships a complete Python social-network-analysis (SNA) pipeline reproducing all metrics and visualizations.
+**English**: This project constructs a scholarly transmission network of the Qianjia School of Qing-dynasty philology, containing **40 literature nodes** and **41 relational edges**, spanning from pre-Qin and Han classics, through medieval character and rhyme dictionaries, to modern Chinese language standardization works (Li Jinxi's *New Grammar of the National Language*, *Mandarin Dictionary*). Node cataloging references **GB/T 7714-2025** *Information and Documentation — Bibliographic References* (led by Wuhan University, effective July 1, 2026). The repository also ships a complete Python social-network-analysis (SNA) pipeline reproducing all metrics and visualizations.
 
 ---
 
 ## 核心创新点 / Key Innovations
 
 1. **双轨脉络 / Dual-track lineage**：黎锦熙代表的「国语运动与语文规范化」路径，与袁吉六等地方教育家代表的「教育传承」路径，共同构成乾嘉学术诚信精神向现代转化的双轨脉络。
-2. **国标驱动 / GB/T 7714-2025-driven**：节点著录严格遵循 GB/T 7714-2025；边表设计利用新国标对析出文献标识符的灵活化处理（不再强制 [A]，可归入 [M]）。
+2. **国标驱动 / GB/T 7714-2025-driven**：节点著录参照 GB/T 7714-2025；析出文献标识符的处理参照新国标灵活化规定，具体条款表述以标准原文为准。
 3. **AI 规则底座 / Computable rule-base for AI**：以文献网络锚定学术诚信规则，减少 AI 幻觉，使乾嘉"无征不信"传统转化为可计算的 AI 训练约束。
-4. **可复现分析管线 / Reproducible analysis pipeline**：从 xlsx 源数据到 17 份分析 CSV、交互式 HTML 报告，全部由 `run_analysis.py` 一键复现。/ From xlsx source to 17 result CSVs and interactive HTML reports, all reproducible via `run_analysis.py`.
+4. **可复现分析管线 / Reproducible analysis pipeline**：从 `data/` 源数据到 17 份分析 CSV、交互式 HTML 报告，全部由 `run_analysis.py` 一键复现。/ From source data in `data/` to 17 result CSVs and interactive HTML reports, all reproducible via `run_analysis.py`.
 
 ---
 
@@ -59,41 +60,43 @@
 
 ## 文件结构 / File Structure
 
+> **本轮迁移状态（2026-12-17）**：受当前推送通道限制（无本地 Git/gh，推送通道仅可靠搬运文本），`data/`、`results/tables/` 下的 CSV 以及代码、文档已完成分层；两份大 HTML 快照、论文 PDF、历史草稿 xlsx 暂仍存于仓库根目录，待具备本地 Git 环境后分别迁入 `results/`、`paper/`、`legacy/`，下方结构树即为最终落点。
+
 ```
 .
-├── 乾嘉学派学术传承网络（GB_T_7714-2025）.xlsx   # 主数据：节点表 + 边表
-├── gephi_nodes.csv                             # Gephi 节点导入（40 行）
-├── gephi_edges.csv                             # Gephi 边导入（41 行）
-├── 乾嘉学派学术传承网络节点表1.csv              # 节点表 CSV 导出
-├── 乾嘉学派学术传承网络边表1.csv                # 边表 CSV 导出
-├── run_analysis.py                             # SNA 分析入口（python run_analysis.py）
-├── qianjia_sna/                               # 分析包 / Analysis package
+├── data/                                        # 源数据：管线读取的主数据
+│   ├── 乾嘉学派学术传承网络节点表1.csv           # 节点表（40 行）
+│   ├── 乾嘉学派学术传承网络边表1.csv             # 边表（41 行）
+│   ├── gephi_nodes.csv                          # Gephi 节点导入（40 行）
+│   └── gephi_edges.csv                          # Gephi 边导入（41 行）
+├── results/                                     # 预生成分析快照（不运行代码即可取用）
+│   ├── tables/                                  # 17 份分析结果 CSV（00_~16_）【已分层】
+│   ├── network_interactive.html                 # 交互式网络图（pyvis，快照）【暂存根目录，待迁入】
+│   └── report_standalone.html                   # 自包含分析报告（~2 MB，快照）【暂存根目录，待迁入】
+├── paper/
+│   └── 乾嘉学派...学术诚信标准的影响.pdf          # 论文 / 文献综述【暂存根目录，待迁入】
+├── legacy/                                      # 历史草稿归档（管线不读取，仅存档对照）
+│   ├── README.md
+│   └── 乾嘉学派学术传承网络（GB_T_7714-2025）.xlsx  # 【暂存根目录，待迁入】
+├── qianjia_sna/                                # 分析包 / Analysis package
 │   ├── __init__.py
-│   ├── config.py                              # 全局配置（路径、关系编码、时代分组）
-│   ├── data_loader.py                         # CSV 读取、数据质检与图构建
-│   ├── topology.py                           # 整体拓扑指标
-│   ├── centrality.py                         # 节点中心性 + Gephi 交叉校验
-│   ├── communities.py                        # Louvain 社区、k-核分解
-│   ├── lineage.py                             # 师承谱系与最长溯源链
-│   ├── multilayer.py                        # 五类关系层对比与跨层参与
-│   ├── temporal.py                           # 成书时代流向矩阵
-│   ├── robustness.py                         # 蓄意攻击/随机失效鲁棒性
-│   ├── visualization.py                     # matplotlib 静态图 + pyvis 交互图
-│   └── report.py                             # 中文 HTML 报告组装
-├── 00_数据质量核查.csv ~ 16_原典被承继谱.csv     # 17 份分析结果（预生成快照 / pre-generated snapshot）
-├── network_interactive.html                  # 交互式网络图（pyvis，快照）
-├── report_standalone.html                     # 自包含分析报告（~2 MB，快照，可单独分发）
-├── output/                                   # 运行 run_analysis.py 生成的完整产物 / full pipeline outputs
-│   ├── tables/                               # 17 份 CSV
-│   ├── figures/                              # 6 张 matplotlib 分析图
-│   ├── interactive/                          # 交互式网络图
-│   └── report.html / report_standalone.html  # 双 HTML 报告
-├── 乾嘉学派...学术诚信标准的影响.pdf           # AI 文献综述
-├── requirements.txt                          # Python 依赖
+│   ├── config.py                               # 全局配置（路径、关系编码、时代分组）
+│   ├── data_loader.py                          # CSV 读取、数据质检与图构建
+│   ├── topology.py                             # 整体拓扑指标
+│   ├── centrality.py                           # 节点中心性 + Gephi 交叉校验
+│   ├── communities.py                          # Louvain 社区、k-核分解
+│   ├── lineage.py                              # 师承谱系与最长溯源链
+│   ├── multilayer.py                           # 五类关系层对比与跨层参与
+│   ├── temporal.py                             # 成书时代流向矩阵
+│   ├── robustness.py                           # 蓄意攻击/随机失效鲁棒性
+│   ├── visualization.py                         # matplotlib 静态图 + pyvis 交互图
+│   └── report.py                               # 中文 HTML 报告组装
+├── run_analysis.py                             # SNA 分析入口（python run_analysis.py）
+├── requirements.txt                            # Python 依赖
 ├── README.md / CITATION.cff / LICENSE / .gitignore
 ```
 
-> 注：根目录下的分析 CSV 与 HTML 为**预生成快照**，便于不运行代码直接取用；`output/` 为运行管线的完整产物目录，两者内容一致。
+> **快照口径说明**：`results/` 下的 CSV 与 HTML 为预生成快照，便于不运行代码直接取用；`output/` 是运行 `run_analysis.py` 生成的完整产物目录（已在 `.gitignore` 中忽略，不入库），复跑后产物写入 `output/tables/`、`output/figures/`、`output/interactive/`。快照与复跑产物的口径一致；个别派生指标（秩相关系数、社区标签排序）可能因依赖版本不同出现极小数值抖动，详见 `03_Gephi一致性校验.csv`、`05_社区画像.csv`。
 
 ---
 
@@ -155,15 +158,15 @@
 - 平均路径长度 / Average Path Length: **2.05**
 - 手工配色分组 / Hand-colored groups: 乾嘉核心派（绿）· 训诂辞书派（紫）· 古音学派（蓝）· 十三经原典（灰）· 近现代派（橙）
 
-**Python（NetworkX）口径**（详见 `01_整体拓扑指标.csv`、`05_社区画像.csv`）:
+**Python（NetworkX）口径**（详见 `results/tables/01_整体拓扑指标.csv`、`results/tables/05_社区画像.csv`）:
 
 - 平均总度（入+出）/ Average Total Degree: **2.05**（Gephi 的 1.025 为单侧均值）
 - 主分量直径（无向）/ Diameter of Largest Component: **6**
 - 平均路径长度（主分量）/ Avg Path Length: **2.8**（最大弱连通分量 26 节点）
 - Louvain 模块度 Q: **0.521**，活跃子图聚为 **4 个学群**，与节点表内置 Gephi modularity_class 划分的 NMI = **1.0**（交叉验证）
-- 度 / 介数 / 聚类系数与 Gephi 结果 Spearman 秩相关 **ρ = 1.0**（`03_Gephi一致性校验.csv`）
+- 度 / 介数 / 聚类系数与 Gephi 结果 Spearman 秩相关 **ρ = 1.0**（`results/tables/03_Gephi一致性校验.csv`）
 
-> **口径说明 / Note**：Gephi 的连通性指标在含孤立节点的全图上计算，Python 主分量口径仅计入 26 节点的最大弱连通分量，故直径与平均路径数值不同；两套引擎共有的指标（度、介数、聚类、模块度）完全一致。Gephi 的 modularity_class 在 29 个活跃节点上恰为 4 类（其余 12 类均为孤立节点各自成类），与 Louvain 结果一一对应。
+> **口径说明 / Note**：Gephi 的连通性指标在含孤立节点的全图上计算，Python 主分量口径仅计入 26 节点的最大弱连通分量，故直径与平均路径数值不同；两套引擎共有的指标（度、介数、聚类、模块度）完全一致。Gephi 的 modularity_class 在 29 个活跃节点上恰为 4 类，其余 11 个孤立节点各自成类，与 Louvain 结果一一对应。
 
 ---
 
@@ -197,7 +200,7 @@ python run_analysis.py
 - `output/interactive/network_interactive.html`：交互式网络图
 - `output/report.html` 与 `output/report_standalone.html`：多文件版与单文件自包含版报告
 
-仓库根目录下的 `00_*.csv`、`network_interactive.html`、`report_standalone.html` 为**预生成快照**（已含全部内嵌图片），不运行代码也可直接取用 / Root-level CSV & HTML files are pre-generated snapshots for direct reuse without running the pipeline.
+仓库 `results/` 下的 CSV、`network_interactive.html`、`report_standalone.html` 为**预生成快照**（已含全部内嵌图片），不运行代码也可直接取用。
 
 ---
 
@@ -223,7 +226,7 @@ python run_analysis.py
 ### Gephi 可视化 / Gephi Visualization
 
 1. 安装 Gephi（https://gephi.org）
-2. 导入 `gephi_nodes.csv`（节点表）和 `gephi_edges.csv`（边表）
+2. 导入 `data/gephi_nodes.csv`（节点表）和 `data/gephi_edges.csv`（边表）
 3. 运行 Statistics（平均度、模块化、路径长度）
 4. 节点着色按 Modularity Class，大小按 Degree
 5. 布局：ForceAtlas2（先勾选 "Prevent Overlap"，再调 "Approximate Repulsion"）
@@ -233,6 +236,42 @@ python run_analysis.py
 - 节点表与边表可直接用于 NetworkX、igraph、Cytoscape 等工具
 - 节点著录信息可作为古籍引用的 GB/T 7714-2025 规范模板
 - 权重计算方法可迁移至其他学术传承网络构建
+
+---
+
+## 著录与核验口径 / Cataloging & Verification Notes
+
+### 永久标识符缺失口径
+
+- 40 个节点中 22 个未著录永久标识符（ISBN/DOI）。其中多数为先秦两汉原典与魏晋至宋字书韵书，古籍原典本身无现代 ISBN，属正常著录情形，不视为缺失错误。
+- 4 个节点责任者著录为"佚名"；早期成书时代、作者不可考的文献，责任者著录惯例以标准原文与通行古籍整理体例为准。
+
+### 论文文末参考文献核验状态
+
+`paper/` 论文文末文献表共 79 条，已按题名/作者/出处/年期/页码逐条外部核验（维普/露禾、知网提要、公开学术检索多渠道交叉），分级口径如下：
+
+| 核验分级 | 条数 | 处置原则 |
+| --- | --- | --- |
+| corroborated（一致） | 53 | 题名、作者、出处、年期、页码与数据库记录一致 |
+| conflict（冲突） | 14 | PDF 著录与数据库记录不符（作者名/期刊名/题名/期号等）；保留 PDF 原值，待人工对照原刊确认，**不擅自订正、不猜补页码** |
+| partial（部分核实） | 3 | 题名/作者/期刊命中，年份或起止页码未能从公开条目独立核实 |
+| unresolved（未核到） | 9 | 多渠道未检索到对应记录，待知网或馆内目录复核；查不到的条目如实标注 |
+
+冲突条目多为形近字、期刊版本名或合著者排序差异；正式投稿前需逐条对照原刊页码复核。
+
+### AI 辅助创作与披露
+
+- 本数据集与配套论文在整理、标注与文稿撰写过程中使用了 AI 辅助工具；论文页眉已标注 AI 生成属性，仓库侧在此一并披露：AI 仅承担整理与辅助撰写，著录事实、关系判定与最终结论由作者负责。
+- 文内引用与参考文献著录应在投稿前按 GB/T 7714-2025 终校一遍；标注"待核"的条目不得直接作为定稿引用。
+
+### 运行依赖（实际使用）
+
+- 数据处理：pandas、numpy
+- 网络建模：networkx
+- 可视化：matplotlib、pyvis
+- 统计计算：scipy
+
+> 早期文档中罗列的 MarkItDown、seaborn、DGL、PyTorch Geometric、requests、openai-python、openpyxl 等包未在当前代码与 `requirements.txt` 中使用，已从依赖口径中移除；如需扩展深度学习图模型分析，可另行引入。
 
 ---
 
@@ -246,20 +285,16 @@ python run_analysis.py
 
 > Lin, J. (2026). *Qianjia School Academic Transmission Literature Network* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
 
-> **注**：DOI 为预留位，正式发布后请替换。详见 `CITATION.cff`。
-## 项目依赖：
-> 数据清洗与处理 MarkItDown、pandas（openpyxl）、numpy
-> 网络建模 ：networkx 、gephi（可自选）
-> 可视化： matplotlib（可自选）、seaborn（可自选）、pyvis
->深度学习： DGL、PyTorch Geometric（可自选）
->全网检索与对接：requests、openai-python （可自选）
-> ai：古汉语大模型 - AI 太炎 https://t.shenshen.wiki/
->知乎开放数据平台Zhihu Data Open Platform：https://developer.zhihu.com
->知网研学开放平台CNKI Research Data Open Platform：https://openx.cnki.net/
+> **注**：DOI 为预留位（zenodo.XXXXXXX），正式发布归档后请替换为实际 DOI；详见 `CITATION.cff`。
 
->[1] 舒蕾, 郭懿鸾, 王慧萍, 张学涛, 胡韧奋. 古汉语词义标注语料库的构建及应用研究[J]. 中文信息学报, 2022, 36(05).https://github.com/iris2hu/ancient_chinese_sense_annotation
+### 待补参考文献（README 早期条目）
 
->[2]莫凯洁, 丘子靓, 胡韧奋, 王予沛. 古汉语典故资源库的构建及应用研究[J]. 中文信息学报, 2024, 38(11).https://github.com/KaijieMo-kj/Ancient-Chinese-Allusion-Resource-Database
+以下两条早期列入 README 的期刊文献，**起止页码与正式出处待补**；现附链接为对应代码仓库地址，并非文献出处，请勿作为文献引用：
+
+> [1] 舒蕾, 郭懿鸾, 王慧萍, 张学涛, 胡韧奋. 古汉语词义标注语料库的构建及应用研究[J]. 中文信息学报, 2022, 36(05).（待补页码与正式出处）
+
+> [2] 莫凯洁, 丘子靓, 胡韧奋, 王予沛. 古汉语典故资源库的构建及应用研究[J]. 中文信息学报, 2024, 38(11).（待补页码与正式出处）
+
 ---
 
 ## 许可证 / License
@@ -276,4 +311,4 @@ This project is released under **CC0-1.0** (Public Domain Dedication).
 
 ---
 
-*最后更新 / Last updated: 2026-10-26*
+*最后更新 / Last updated: 2026-12-17*
