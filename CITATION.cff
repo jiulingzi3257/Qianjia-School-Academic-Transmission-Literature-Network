@@ -5,7 +5,7 @@ authors:
   - family-names: "Lin"
     given-names: "Junsen"
 date-released: "2026-10-26"
-license: CC0-1.0
+license: CC-BY-4.0
 # DOI 为预留位（zenodo.XXXXXXX），正式归档发布后替换为实际 DOI。
 doi: "10.5281/zenodo.XXXXXXX"
 keywords:
