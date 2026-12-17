@@ -6,6 +6,8 @@ authors:
     given-names: "Junsen"
 date-released: "2026-10-26"
 license: CC0-1.0
+# DOI 为预留位（zenodo.XXXXXXX），正式归档发布后替换为实际 DOI。
+doi: "10.5281/zenodo.XXXXXXX"
 keywords:
   - 乾嘉学派
   - 学术传承
@@ -21,4 +23,5 @@ preferred-citation:
     - family-names: "林"
       given-names: "俊森"
   year: 2026
+  doi: "10.5281/zenodo.XXXXXXX"
   url: "https://github.com/jiulingzi3257/Qianjia-School-Academic-Transmission-Literature-Network"
