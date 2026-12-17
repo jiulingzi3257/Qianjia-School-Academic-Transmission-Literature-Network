@@ -11,9 +11,12 @@ from pathlib import Path
 
 # ---------------------------------------------------------------- 路径
 BASE_DIR = Path(__file__).resolve().parent.parent
-NODE_CSV = BASE_DIR / "乾嘉学派学术传承网络节点表1.csv"
-EDGE_CSV = BASE_DIR / "乾嘉学派学术传承网络边表1.csv"
-XLSX_REFS = BASE_DIR / "乾嘉学派学术传承网络（GB_T_7714-2025）.xlsx"
+NODE_CSV = BASE_DIR / "data" / "乾嘉学派学术传承网络节点表1.csv"
+EDGE_CSV = BASE_DIR / "data" / "乾嘉学派学术传承网络边表1.csv"
+
+# 历史草稿 xlsx（早期 29 节点 / 20 边口径，与现行 CSV 脱节）：
+# 仅存档于 legacy/ 供对照，管线不读取、不作为数据源。
+XLSX_REFS = BASE_DIR / "legacy" / "乾嘉学派学术传承网络（GB_T_7714-2025）.xlsx"
 
 OUTPUT_DIR = BASE_DIR / "output"
 FIG_DIR = OUTPUT_DIR / "figures"
