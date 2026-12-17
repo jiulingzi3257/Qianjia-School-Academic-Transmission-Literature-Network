@@ -3,7 +3,8 @@
 > 构建乾嘉学派学术传承文献网络，锚定近现代中文学术诚信标准，为 AI 时代的古籍整理提供可计算的规则底座。
 > Building a scholarly transmission network of the Qianjia (Qianlong-Jiaqing) School of Qing philology to anchor modern Chinese academic integrity standards, and to provide a computable rule-base for classical text processing in the AI era.
 
-[![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/1.0/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: CC-BY-4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](LICENSE-CC-BY-4.0)
 [![Standard: GB/T 7714-2025](https://img.shields.io/badge/Standard-GB%2FT%207714--2025-blue.svg)](https://openstd.samr.gov.cn/)
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
 
@@ -93,7 +94,7 @@
 │   └── report.py                               # 中文 HTML 报告组装
 ├── run_analysis.py                             # SNA 分析入口（python run_analysis.py）
 ├── requirements.txt                            # Python 依赖
-├── README.md / CITATION.cff / LICENSE / .gitignore
+├── README.md / CITATION.cff / LICENSE (MIT) / LICENSE-CC-BY-4.0 / .gitignore
 ```
 
 > **快照口径说明**：`results/` 下的 CSV 与 HTML 为预生成快照，便于不运行代码直接取用；`output/` 是运行 `run_analysis.py` 生成的完整产物目录（已在 `.gitignore` 中忽略，不入库），复跑后产物写入 `output/tables/`、`output/figures/`、`output/interactive/`。快照与复跑产物的口径一致；个别派生指标（秩相关系数、社区标签排序）可能因依赖版本不同出现极小数值抖动，详见 `03_Gephi一致性校验.csv`、`05_社区画像.csv`。
@@ -299,8 +300,18 @@ python run_analysis.py
 
 ## 许可证 / License
 
-本项目以 **CC0-1.0**（公共领域贡献）协议发布，可自由使用、修改和分发。
-This project is released under **CC0-1.0** (Public Domain Dedication).
+本仓库采用**分层许可**：代码与内容/数据分别授权，归属如下。
+
+| 仓库部分 / Repository Part | 许可证 / License | 说明 / Notes |
+| --- | --- | --- |
+| 代码：`qianjia_sna/`、`run_analysis.py`、`requirements.txt` | [MIT](./LICENSE) | 软件作品；宽松可商用、修改与分发，保留版权与许可声明 |
+| 数据：`data/`、`results/tables/` | [CC-BY-4.0](./LICENSE-CC-BY-4.0) | 文献著录数据集；转载、改编、商用须署名并注明出处 |
+| 论文与文档：`paper/`、`README.md`、`results/` 两份 HTML 快照 | [CC-BY-4.0](./LICENSE-CC-BY-4.0) | 文字作品（AI 辅助综述）；署名归作者，AI 辅助披露见上节 |
+| 第三方素材与商标 | 不归入上述许可 | 快照内嵌的第三方图片、字体、他人标识等，权利归原权利人 |
+
+- 代码许可全文见 `LICENSE`；数据与内容许可全文见 `LICENSE-CC-BY-4.0`。
+- 数据集引用口径见 `CITATION.cff`；复用本数据集时请按其中著录方式署名。
+- 快照中若包含第三方受版权保护的素材，其使用仍须遵守原权利人授权条款；上述开放许可不延伸至第三方素材。
 
 ---
 
