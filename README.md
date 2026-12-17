@@ -60,7 +60,7 @@
 
 ## 文件结构 / File Structure
 
-> **本轮迁移状态（2026-12-17）**：受当前推送通道限制（无本地 Git/gh，推送通道仅可靠搬运文本），`data/`、`results/tables/` 下的 CSV 以及代码、文档已完成分层；两份大 HTML 快照、论文 PDF、历史草稿 xlsx 暂仍存于仓库根目录，待具备本地 Git 环境后分别迁入 `results/`、`paper/`、`legacy/`，下方结构树即为最终落点。
+> **目录分层状态（2026-12-17）**：`data/` 源数据、`results/tables/` 分析 CSV、两份交互 HTML 快照、论文 PDF 与历史草稿 xlsx 已完成分层归档；代码、配置与说明文件置于仓库根目录。下方结构树为当前落点。
 
 ```
 .
@@ -71,13 +71,13 @@
 │   └── gephi_edges.csv                          # Gephi 边导入（41 行）
 ├── results/                                     # 预生成分析快照（不运行代码即可取用）
 │   ├── tables/                                  # 17 份分析结果 CSV（00_~16_）【已分层】
-│   ├── network_interactive.html                 # 交互式网络图（pyvis，快照）【暂存根目录，待迁入】
-│   └── report_standalone.html                   # 自包含分析报告（~2 MB，快照）【暂存根目录，待迁入】
+│   ├── network_interactive.html                 # 交互式网络图（pyvis，快照）
+│   └── report_standalone.html                   # 自包含分析报告（~2 MB，快照）
 ├── paper/
-│   └── 乾嘉学派...学术诚信标准的影响.pdf          # 论文 / 文献综述【暂存根目录，待迁入】
+│   └── 乾嘉学派...学术诚信标准的影响.pdf          # 论文 / 文献综述
 ├── legacy/                                      # 历史草稿归档（管线不读取，仅存档对照）
 │   ├── README.md
-│   └── 乾嘉学派学术传承网络（GB_T_7714-2025）.xlsx  # 【暂存根目录，待迁入】
+│   └── 乾嘉学派学术传承网络（GB_T_7714-2025）.xlsx
 ├── qianjia_sna/                                # 分析包 / Analysis package
 │   ├── __init__.py
 │   ├── config.py                               # 全局配置（路径、关系编码、时代分组）
