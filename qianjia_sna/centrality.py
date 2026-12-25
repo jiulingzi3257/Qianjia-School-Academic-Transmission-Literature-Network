@@ -85,10 +85,17 @@ def compute_centrality(g: nx.DiGraph, nodes_df: pd.DataFrame) -> tuple[pd.DataFr
 
 
 def _spearman(a: pd.Series, b: pd.Series) -> tuple[float, float, int]:
+    """秩相关。两侧先按 a 的索引对齐，再统一保留 6 位小数后取秩——
+    避免浮点求和顺序带来的末位差异使「是否并列」随机翻转，破坏可复现。"""
+    b = b.reindex(a.index)
     mask = a.notna() & b.notna()
-    if mask.sum() < 3 or a[mask].nunique() < 2 or b[mask].nunique() < 2:
+    if mask.sum() < 3:
+        return float("nan"), float("nan"), int(mask.sum())
+    av = np.round(a[mask].to_numpy(dtype=float), 6)
+    bv = np.round(b[mask].to_numpy(dtype=float), 6)
+    if np.unique(av).size < 2 or np.unique(bv).size < 2:
         return float("nan"), float("nan"), int(mask.sum())  # 常量列无法定义秩相关
-    rho, p = stats.spearmanr(a[mask], b[mask])
+    rho, p = stats.spearmanr(av, bv)
     return float(rho), float(p), int(mask.sum())
 
 

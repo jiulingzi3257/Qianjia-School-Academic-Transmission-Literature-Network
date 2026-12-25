@@ -3,7 +3,7 @@
 > 构建乾嘉学派学术传承文献网络，锚定近现代中文学术诚信标准，为 AI 时代的古籍整理提供可计算的规则底座。
 > Building a scholarly transmission network of the Qianjia (Qianlong-Jiaqing) School of Qing philology to anchor modern Chinese academic integrity standards, and to provide a computable rule-base for classical text processing in the AI era.
 >
-> **技术版说明（2026-12-25）**：本文是技术版，保留完整字段表、指标口径与文献核验分级，供维护者与审稿人查证。面向普通读者的通俗版在仓库根目录 [`README.md`](../README.md)——先读那一份，需要抠细节再回到这里。
+> **技术版说明（2026-12-25）**：本文是技术版，保留完整字段表、指标口径与文献核验分级，供维护者与审稿人查证。面向普通读者的通俗版在仓库根目录 [`README.md`](../README.md)——先读那一份，需要抠细节再回到这里。同日订正了两条边的标注（E-004 师承授受→方法继承、E-009 师承授受→同派同源），本文若有与此不一致的表述，以通俗版与边表为准。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 [![License: CC-BY-4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](../LICENSE-CC-BY-4.0)

@@ -66,7 +66,7 @@ def detect_communities(g: nx.DiGraph, nodes_df: pd.DataFrame):
         mod = nx.community.modularity(u, parts, weight="weight")
         if mod > best_mod:
             best_parts, best_mod = parts, mod
-    parts_sorted = sorted(best_parts, key=len, reverse=True)
+    parts_sorted = sorted(best_parts, key=lambda s: (-len(s), min(s)))
     community_of = {}
     for cid, members in enumerate(parts_sorted, start=1):
         for nid in members:
@@ -122,12 +122,14 @@ def detect_communities(g: nx.DiGraph, nodes_df: pd.DataFrame):
     for cid, members in enumerate(parts_sorted, start=1):
         mem_ids = list(members)
         eras = Counter(config.NODE_ERA.get(x, "未编码") for x in mem_ids)
-        top_auth = max(mem_ids, key=lambda x: cen[x])
+        # 并列时以「时代名」「节点ID」升序定序，避免 set 迭代顺序导致跨进程结果漂移
+        era_items = sorted(eras.items(), key=lambda kv: (-kv[1], kv[0]))
+        top_auth = min(sorted(mem_ids), key=lambda x: (-cen[x], x))
         sum_rows.append({
             "社区": f"C{cid}",
             "规模(节点)": len(mem_ids),
             "内部边数": u.subgraph(mem_ids).number_of_edges(),
-            "主要成书时代": "、".join(f"{e}{c}" for e, c in eras.most_common(2)),
+            "主要成书时代": "、".join(f"{e}{c}" for e, c in era_items[:2]),
             "入度最高节点": f"{labels.loc[top_auth, 'Label']}（{labels.loc[top_auth, '责任者']}，入度{cen[top_auth]}）",
             "成员": "、".join(labels.loc[x, "Label"] for x in
                              sorted(mem_ids, key=lambda z: (-cen[z], z))),

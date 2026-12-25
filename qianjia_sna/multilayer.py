@@ -36,8 +36,10 @@ def layer_metrics(g: nx.DiGraph) -> tuple[pd.DataFrame, dict]:
             "层密度(全节点口径)": round(len(edges) / (n_total * (n_total - 1)), 5),
             "平均权重": round(sum(weights) / len(weights), 3) if weights else 0,
             "被援引最多节点(层内入度)": top_txt,
-            "关系细分": "；".join(f"{k}{v}" for k, v in sub_types.most_common()),
-            "证据构成": "；".join(f"{k}{v}" for k, v in evidence.most_common()),
+            "关系细分": "；".join(f"{k}{v}" for k, v in
+                              sorted(sub_types.items(), key=lambda kv: (-kv[1], kv[0]))),
+            "证据构成": "；".join(f"{k}{v}" for k, v in
+                              sorted(evidence.items(), key=lambda kv: (-kv[1], kv[0]))),
         })
     df = pd.DataFrame(rows)
     return df, layers
