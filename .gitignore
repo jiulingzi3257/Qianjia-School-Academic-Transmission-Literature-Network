@@ -215,3 +215,16 @@ output/
 ~$*
 # Gephi 统计报告导出（嵌套目录，仅本地保留）/ Gephi statistics exports (nested, local only)
 平均度分析/
+
+# ---- 操作系统与编辑器垃圾 / OS & editor junk ----
+# 仓库在 Windows 与 Linux 之间搬运，这批文件不该进版本库
+# The repo travels between Windows and Linux; none of these belong in version control
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+._*
+# JetBrains 与 VS Code 的本地工作区配置（原模板中为注释状态，此处启用）
+# Local workspace settings for JetBrains / VS Code (commented out in the original template)
+.idea/
+.vscode/

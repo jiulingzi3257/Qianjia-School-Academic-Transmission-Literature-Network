@@ -1,0 +1,36 @@
+# ---- 换行与二进制口径 / line endings & binary policy ----
+# 本仓库在 Windows 与 Linux 之间往返维护。若不显式声明，core.autocrlf 会让同一份文件
+# 在不同机器上呈现不同换行，diff 变成整文件重写，快照与重跑结果也就无法逐字比对。
+# This repo is maintained across Windows and Linux. Without explicit rules, core.autocrlf
+# makes the same file look different per machine and turns diffs into whole-file rewrites.
+* text=auto
+
+# 文本：入库统一 LF，工作树按平台展开（Windows 检出为 CRLF，Linux 为 LF）
+# Text: LF in the object store, platform-native in the working tree.
+*.md       text
+*.py       text
+*.txt      text
+*.cff      text
+*.csv      text
+*.json     text
+*.yml      text
+*.yaml     text
+*.html     text
+*.toml     text
+.gitignore text
+.gitattributes text
+
+# 二进制：禁止换行转换与文本合并
+# Binary: no EOL conversion, no text merge.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.pdf   binary
+*.xlsx  binary
+*.docx  binary
+
+# 预生成快照：单文件近 2 MB 且每次重跑整体重写，关闭逐行 diff 以免历史被撑大；
+# 内容仍可用 git diff --text 或解压后比对。
+# Pre-generated snapshots: near 2 MB each, fully rewritten on every rerun. Disable line
+# diff so history stays small; content is still comparable with git diff --text.
+results/*.html -diff
