@@ -63,7 +63,7 @@
 
 ## 文件结构 / File Structure
 
-> **目录分层状态（2026-12-17）**：`data/` 源数据、`results/tables/` 分析 CSV、两份交互 HTML 快照、论文 PDF 与历史草稿 xlsx 已完成分层归档；代码、配置与说明文件置于仓库根目录。下方结构树为当前落点。
+> **目录分层状态（2026-12-25）**：`data/` 源数据、`results/tables/` 分析 CSV、两份交互 HTML 快照、论文 PDF 与历史草稿 xlsx 已完成分层归档；代码、配置与说明文件置于仓库根目录，本技术版与配图归入 `docs/`。下方结构树为当前落点。
 
 ```
 .
@@ -81,6 +81,9 @@
 ├── legacy/                                      # 历史草稿归档（管线不读取，仅存档对照）
 │   ├── README.md
 │   └── 乾嘉学派学术传承网络（GB_T_7714-2025）.xlsx
+├── docs/                                        # 文档与配图
+│   ├── README-技术版.md                          # 本文件（字段口径、逐表说明、核验分级）
+│   └── figures/                                 # fig_network.png（网络总览）、fig_chain-example.png（溯源链示例）、fig_era_flow.png（时代流向）
 ├── qianjia_sna/                                # 分析包 / Analysis package
 │   ├── __init__.py
 │   ├── config.py                               # 全局配置（路径、关系编码、时代分组）
@@ -96,10 +99,14 @@
 │   └── report.py                               # 中文 HTML 报告组装
 ├── run_analysis.py                             # SNA 分析入口（python run_analysis.py）
 ├── requirements.txt                            # Python 依赖
-├── README.md / CITATION.cff / LICENSE (MIT) / LICENSE-CC-BY-4.0 / .gitignore
+├── README.md                                   # 通俗版（多数人先读这份）
+├── CITATION.cff / LICENSE (MIT) / LICENSE-CC-BY-4.0
+└── .gitignore / .gitattributes
 ```
 
 > **快照口径说明**：`results/` 下的 CSV 与 HTML 为预生成快照，便于不运行代码直接取用；`output/` 是运行 `run_analysis.py` 生成的完整产物目录（已在 `.gitignore` 中忽略，不入库），复跑后产物写入 `output/tables/`、`output/figures/`、`output/interactive/`。快照与复跑产物的口径一致；个别派生指标（秩相关系数、社区标签排序）可能因依赖版本不同出现极小数值抖动，详见 `03_Gephi一致性校验.csv`、`05_社区画像.csv`。
+
+> **编码口径**：入库 CSV 均为无 BOM 的 UTF-8（Linux 侧核对）。在 Windows 下复跑，部分表格可能带 UTF-8 BOM，Excel 打开正常，但逐字节比会显示首列差异；这是编码标记，不是数据变化。个别浮点尾数（如 0.17241379310344827 与 …483）属浮点打印精度差异，不影响结论。
 
 ---
 
